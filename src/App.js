@@ -1,5 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Mail, Github, Linkedin, ArrowUpRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
+import caseStudies from './data/caseStudies';
+import NodeNetwork from './components/NodeNetwork';
 
 function useReveal() {
   const ref = useRef(null);
@@ -33,36 +36,9 @@ const Portfolio = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const projects = [
-    {
-      title: "Pathfinder",
-      subtitle: "T-Mobile",
-      description: "Internal tool for T-Mobile employees to explore career opportunities. Streamlined career pathway discovery across the organization. Integrated with SharePoint for seamless data management.",
-      tech: ["PowerApps", "SharePoint", "Figma"],
-      link: "https://navreenkaur.notion.site/Pathfinder-T-Mobile-293322d2d0da4c34ac2d27ba7ea3be8c?pvs=74"
-    },
-    {
-      title: "Literacy Pathways",
-      subtitle: "AI + Education",
-      description: "AI-powered app analyzing shared reading sessions in real-time. Built mobile-first UI with data visualizations for literacy metrics. Automated progress tracking without manual user input.",
-      tech: ["React Native", "JavaScript", "Firebase"],
-      link: "https://navreenkaur.notion.site/Literacy-Pathways-2c9907981abb8093bcb1d9e674b937f6"
-    },
-    {
-      title: "NEO Explorer",
-      subtitle: "Data Visualization",
-      description: "3D visualization of Near-Earth Object orbits around the Sun. Integrated NASA API with orbital mechanics calculations. Interactive scene with 50+ asteroids and accurate trajectories.",
-      tech: ["Python", "Three.js", "Flask"],
-      link: "https://navreenkaur.notion.site/NEO-Explorer-2c6907981abb80e7a213e7910f963851"
-    },
-    {
-      title: "Distributed RAG Pipeline",
-      subtitle: "AI",
-      description: "Built a Retrieval-Augmented Generation (RAG) system that transforms a 362-page calculus book into an interactive Q&A tool by extracting text, creating semantic embeddings, and using vector search with Claude AI to answer natural language questions.",
-      tech: ["Python", "ChromaDB", "Claude AI"],
-      link: "https://navreenkaur.notion.site/Distributed-RAG-Pipeline-2c9907981abb80d89f82de73c04cf836"
-    }
-  ];
+  // Projects are sourced from the shared case-study data so the home rows and
+  // the /work/:slug pages always match.
+  const projects = caseStudies;
 
   return (
     <div className="min-h-screen">
@@ -75,7 +51,7 @@ const Portfolio = () => {
           <a href="#home" className="text-[15px] font-medium tracking-[-0.01em] text-[var(--text)]">
             Navreen Kaur
           </a>
-          <div className="hidden sm:flex items-center gap-10 text-[13px] text-[var(--text-secondary)]">
+          <div className="flex items-center gap-5 sm:gap-10 text-[13px] text-[var(--text-secondary)]">
             <a href="#work" className="hover:text-[var(--text)] transition-colors duration-300">Work</a>
             <a href="#about" className="hover:text-[var(--text)] transition-colors duration-300">About</a>
             <a href="#contact" className="hover:text-[var(--text)] transition-colors duration-300">Contact</a>
@@ -84,20 +60,21 @@ const Portfolio = () => {
       </nav>
 
       {/* ─── Hero ─── */}
-      <section id="home" className="pt-36 md:pt-44 pb-20 md:pb-28 px-6 md:px-10">
-        <div className="max-w-[1200px] mx-auto">
+      <section id="home" className="relative overflow-hidden pt-36 md:pt-44 pb-20 md:pb-28 px-6 md:px-10">
+        <NodeNetwork className="pointer-events-none absolute inset-0" />
+        <div className="relative z-10 max-w-[1200px] mx-auto">
           <h1 className="hero-reveal hero-delay-1 font-helvetica text-[clamp(3.5rem,9vw,8.5rem)] font-medium leading-[0.92] tracking-[-0.04em] text-[var(--text)]">
             Navreen
             <br />
             Kaur
           </h1>
-          <div className="hero-reveal hero-delay-2 mt-12 md:mt-16 flex flex-col md:flex-row gap-6 md:gap-20">
+          <div className="hero-reveal hero-delay-2 mt-12 md:mt-16 flex flex-col md:flex-row gap-6 md:gap-20 w-full">
             <p className="text-[12px] uppercase tracking-[0.2em] text-[var(--text-muted)] leading-relaxed md:w-48 shrink-0">
-              Software Engineer
+              Senior Software Engineer
               <br />
-              &amp; Designer
+              &amp; Creative Technologist
             </p>
-            <p className="text-[var(--text-secondary)] text-lg leading-relaxed max-w-md">
+            <p className="min-w-0 text-[var(--text-secondary)] text-lg leading-relaxed max-w-full md:max-w-md">
               7+ years crafting scalable applications and intuitive experiences for startups and enterprise teams.
             </p>
           </div>
@@ -108,14 +85,12 @@ const Portfolio = () => {
             >
               View work &darr;
             </a>
-            <a
-              href="https://navreenkaur.notion.site/navreenkaur/Navreen-s-Work-edbb3866c86f44a392b8bb4fb15fbc42"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to="/work"
               className="text-[13px] text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors duration-300"
             >
               Full portfolio
-            </a>
+            </Link>
           </div>
         </div>
       </section>
@@ -129,11 +104,9 @@ const Portfolio = () => {
 
           <div>
             {projects.map((project, index) => (
-              <a
-                key={index}
-                href={project.link}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                key={project.slug}
+                to={`/work/${project.slug}`}
                 className={`reveal reveal-delay-${Math.min(index + 1, 4)} project-row group block border-t border-[var(--border)] py-8 md:py-10 -mx-4 px-4 md:-mx-6 md:px-6 rounded-sm`}
               >
                 <div className="grid md:grid-cols-12 gap-3 md:gap-6 items-start">
@@ -147,7 +120,7 @@ const Portfolio = () => {
                       {project.title}
                     </h3>
                     <p className="text-[12px] uppercase tracking-[0.15em] text-[var(--text-muted)]">
-                      {project.subtitle}
+                      {project.category}
                     </p>
                   </div>
                   <div className="md:col-span-6 mt-2 md:mt-0">
@@ -165,19 +138,17 @@ const Portfolio = () => {
                     />
                   </div>
                 </div>
-              </a>
+              </Link>
             ))}
           </div>
 
           <div className="reveal border-t border-[var(--border)] pt-8">
-            <a
-              href="https://navreenkaur.notion.site/navreenkaur/Navreen-s-Work-edbb3866c86f44a392b8bb4fb15fbc42"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to="/work"
               className="inline-flex items-center gap-2 text-[13px] text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors duration-300"
             >
               View full portfolio <ArrowUpRight size={14} />
-            </a>
+            </Link>
           </div>
         </div>
       </section>
