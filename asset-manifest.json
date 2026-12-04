@@ -1,15 +1,23 @@
 {
   "files": {
-    "main.css": "/static/css/main.7bda6a39.css",
-    "main.js": "/static/js/main.f08e0291.js",
+    "main.css": "/static/css/main.9be68e52.css",
+    "main.js": "/static/js/main.c6e1be6d.js",
     "static/js/787.8cb943b3.chunk.js": "/static/js/787.8cb943b3.chunk.js",
+    "static/media/pathfinder-hero.png": "/static/media/pathfinder-hero.c6634b72f10617b3a683.png",
+    "static/media/pathfinder-logic.png": "/static/media/pathfinder-logic.041d316f96fea99d916e.png",
+    "static/media/rag-hero.png": "/static/media/rag-hero.70d96c86e54a198c90e9.png",
+    "static/media/literacy-hero.png": "/static/media/literacy-hero.d83cd46bbdcb80699091.png",
+    "static/media/neo-hero.png": "/static/media/neo-hero.ce6e2ece798a8b75bf7a.png",
+    "static/media/pathfinder-deliv-2.png": "/static/media/pathfinder-deliv-2.65102340240f46244550.png",
+    "static/media/pathfinder-deliv-1.png": "/static/media/pathfinder-deliv-1.c0771ca069b923e7e04f.png",
+    "static/media/rag-deliverables.png": "/static/media/rag-deliverables.c94e5245fca4239160f8.png",
     "index.html": "/index.html",
-    "main.7bda6a39.css.map": "/static/css/main.7bda6a39.css.map",
-    "main.f08e0291.js.map": "/static/js/main.f08e0291.js.map",
+    "main.9be68e52.css.map": "/static/css/main.9be68e52.css.map",
+    "main.c6e1be6d.js.map": "/static/js/main.c6e1be6d.js.map",
     "787.8cb943b3.chunk.js.map": "/static/js/787.8cb943b3.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.7bda6a39.css",
-    "static/js/main.f08e0291.js"
+    "static/css/main.9be68e52.css",
+    "static/js/main.c6e1be6d.js"
   ]
 }
